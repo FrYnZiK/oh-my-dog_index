@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Oh My Dog! Mobile Grooming</title>
+  <meta name="description" content="Cage-free mobile dog grooming in Castro Valley & East Bay." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐶</text></svg>">
+  <style>
+    :root { --bg:#fff; --fg:#111; --muted:#666; --line:#e6e6e6; }
+    * { box-sizing: border-box }
+    body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif; color:var(--fg); background:var(--bg) }
+    header { position: sticky; top: 0; background: rgba(255,255,255,.9); backdrop-filter: saturate(180%) blur(6px); border-bottom:1px solid var(--line) }
+    .wrap { max-width:1100px; margin:0 auto; padding:12px 20px; }
+    .row { display:flex; align-items:center; justify-content:space-between; gap:16px }
+    .brand { display:flex; align-items:center; gap:10px }
+    .badge { font-size:12px; background:#f5f5f5; border:1px solid var(--line); border-radius:999px; padding:4px 8px }
+    .btn { background:#000; color:#fff; padding:12px 18px; border-radius:14px; border:0; cursor:pointer }
+    .btn-ghost { background:#fff; color:#000; border:1px solid var(--line) }
+    .container { max-width:1100px; margin:0 auto; padding:40px 20px }
+    .grid { display:grid; gap:24px }
+    @media(min-width:900px){ .grid-2 { grid-template-columns:1fr 1fr } }
+    .card { border:1px solid var(--line); border-radius:22px; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.04) }
+    .muted { color:var(--muted) }
+    .grid-auto { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px }
+    .modal { position:fixed; inset:0; background:rgba(0,0,0,.5); display:none; align-items:center; justify-content:center; padding:16px }
+    .modal.open { display:flex }
+    .modal-inner { background:#fff; border-radius:22px; max-width:900px; width:100%; overflow:hidden }
+    .modal-head { display:flex; align-items:center; justify-content:space-between; padding:10px 14px; border-bottom:1px solid var(--line) }
+    iframe { width:100%; height:720px; border:0 }
+    .fab { position:fixed; right:16px; bottom:16px; background:#000; color:#fff; padding:12px 16px; border-radius:999px; text-decoration:none }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap row">
+      <div class="brand">
+        <img src="https://images.unsplash.com/photo-1560807707-8cc77767d783?q=80&w=200&auto=format&fit=crop" alt="Logo" style="height:40px;width:40px;border-radius:999px;object-fit:cover">
+        <strong>Oh My Dog! Mobile Grooming</strong>
+        <span class="badge">Free Booking</span>
+      </div>
+      <button class="btn" id="openBook">Book Now</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="container grid grid-2">
+      <div>
+        <h1 style="font-size:40px;line-height:1.1;margin:0 0 10px">Fresh, Gentle, <span style="text-decoration:wavy underline">Mobile Grooming</span> at Your Curb</h1>
+        <p class="muted" style="font-size:18px">We come to you in our fully equipped Mercedes-Benz Sprinter grooming van — stress-free, cage-free, and convenient.</p>
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" id="openBook2">Book an Appointment</button>
+          <a href="#pricing" class="btn btn-ghost">View Pricing</a>
+        </div>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?q=80&w=1200&auto=format&fit=crop" alt="Happy dog" style="width:100%;height:420px;object-fit:cover;border-radius:22px;box-shadow:0 10px 20px rgba(0,0,0,.06)">
+      </div>
+    </section>
+
+    <section id="pricing" class="container">
+      <h2>Transparent Pricing</h2>
+      <div class="grid-auto" style="margin-top:12px">
+        <div class="card" style="padding:16px"><strong>XS / Short Coat</strong><div style="font-size:22px;margin-top:6px">$65–$85</div></div>
+        <div class="card" style="padding:16px"><strong>S / Medium Coat</strong><div style="font-size:22px;margin-top:6px">$85–$115</div></div>
+        <div class="card" style="padding:16px"><strong>M / Long/Curly</strong><div style="font-size:22px;margin-top:6px">$115–$145</div></div>
+        <div class="card" style="padding:16px"><strong>L / XL</strong><div style="font-size:22px;margin-top:6px">$145–$195</div></div>
+      </div>
+      <p class="muted">* Travel fee may apply beyond core zone. * Severe matting quoted on arrival.</p>
+    </section>
+
+    <section class="container card" style="padding:16px 16px 8px;margin-bottom:40px">
+      <h3>Service Area</h3>
+      <p class="muted">Castro Valley • San Leandro • Hayward • nearby East Bay. Parking for our van is required.</p>
+    </section>
+  </main>
+
+  <a class="fab" href="tel:+15105551234">Call to Book</a>
+
+  <!-- Modal with Calendly -->
+  <div class="modal" id="modal">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <div><strong>Book an Appointment</strong></div>
+        <button onclick="document.getElementById('modal').classList.remove('open')" class="btn btn-ghost">Close</button>
+      </div>
+      <iframe title="Booking" src="https://calendly.com/frynzik1995/30min"></iframe>
+      <div style="text-align:center;padding:10px" class="muted">
+        If the calendar doesn’t load, <a href="https://calendly.com/frynzik1995/30min" target="_blank">open booking in a new tab</a>.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('modal');
+    document.getElementById('openBook').onclick = () => modal.classList.add('open');
+    document.getElementById('openBook2').onclick = () => modal.classList.add('open');
+  </script>
+</body>
+</html>
